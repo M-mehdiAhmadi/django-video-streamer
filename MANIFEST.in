@@ -1,4 +1,4 @@
 include README.md
 include LICENSE
-recursive-include django_app_template/templates *
-recursive-include django_app_template/static *
+recursive-include django_video_streamer/templates *
+recursive-include django_video_streamer/static *

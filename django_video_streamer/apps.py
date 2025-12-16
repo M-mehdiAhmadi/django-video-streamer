@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 class MultipayConfig(AppConfig):
-    name = "django app template"
-    verbose_name = "django app"
+    name = "django video streamer"
+    verbose_name = "videos"
