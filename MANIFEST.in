@@ -1,4 +1,6 @@
 include README.md
 include LICENSE
+include CHANGELOG.md
 recursive-include django_video_streamer/templates *
 recursive-include django_video_streamer/static *
+recursive-include django_video_streamer/migrations *.py

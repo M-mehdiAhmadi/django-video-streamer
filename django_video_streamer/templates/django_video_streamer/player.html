@@ -1,0 +1,23 @@
+{% comment %}
+Minimal, overridable player. Override this file (put your own copy at
+<your-app>/templates/django_video_streamer/player.html, earlier in
+TEMPLATES dirs) to match your site's own design instead of editing this
+one directly.
+{% endcomment %}
+{% if video.is_ready %}
+<video class="video-streamer-player"
+       controls
+       preload="metadata"
+       {% if video.width %}width="{{ video.width }}"{% endif %}
+       {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}>
+  <source src="{{ stream_url }}" type="{{ video.mime_type|default:'video/mp4' }}">
+  {% comment %}Fallback for very old / non-HTML5-video browsers.{% endcomment %}
+  Your browser does not support the video tag. <a href="{{ stream_url }}">Download the video</a> instead.
+</video>
+{% elif video.status == "failed" %}
+<div class="video-streamer-player video-streamer-player--error">
+  Video processing failed{% if video.error_message %}: {{ video.error_message }}{% endif %}
+</div>
+{% else %}
+<div class="video-streamer-player video-streamer-player--pending">Video is still processing…</div>
+{% endif %}
