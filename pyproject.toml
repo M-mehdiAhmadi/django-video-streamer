@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-video-streamer"
+version = "0.1.0"
+description = "Reusable Django app providing core infrastructure for video upload, processing, and access-controlled streaming."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Mehdi Ahmadi", email = "ahmadi.mehd2@gmail.com" }
+]
+keywords = ["django", "video", "streaming", "upload", "ffmpeg"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Video",
+]
+
+dependencies = [
+    "django>=5.2",
+    "jdatetime>=5.0",
+]
+
+[project.optional-dependencies]
+celery = ["celery>=5.3"]
+dev = ["pytest", "pytest-django", "ruff", "build", "twine"]
+
+[project.urls]
+homepage = "https://github.com/M-mehdiAhmadi/django-video-streamer"
+source = "https://github.com/M-mehdiAhmadi/django-video-streamer"
+issues = "https://github.com/M-mehdiAhmadi/django-video-streamer/issues"
+changelog = "https://github.com/M-mehdiAhmadi/django-video-streamer/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["django_video_streamer*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+# RUF012: flags plain-list class attributes (e.g. View.http_method_names,
+# the ALLOWED_EXTENSIONS default) as "mutable defaults" — that's Django's
+# own long-standing convention (see django.views.generic.base.View), and
+# none of these are ever mutated in place, so it's a false positive here.
+ignore = ["RUF012"]
+
+[tool.pytest.ini_options]
+python_files = ["test.py", "test_*.py", "*_test.py"]

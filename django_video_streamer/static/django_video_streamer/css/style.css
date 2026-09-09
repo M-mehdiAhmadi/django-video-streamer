@@ -1,0 +1,27 @@
+/* Minimal, unopinionated defaults for {% video_player %}. Safe to ignore or
+   override entirely — this package intentionally doesn't impose a visual
+   identity on the host site. */
+.video-streamer-player {
+  max-width: 100%;
+  border-radius: 4px;
+  background: #000;
+}
+
+.video-streamer-player--pending,
+.video-streamer-player--error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 1rem;
+  color: #666;
+  background: #f2f2f2;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.video-streamer-player--error {
+  color: #b42318;
+  background: #fef3f2;
+}
